@@ -5,69 +5,118 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-    <title>Hashi Tracker Prototype</title>
+    <title>HashiTracker</title>
 </head>
 <body>
     <div class="page-background">
         <div class="page-content">
             <header>
                 <h1>Profile</h1>
+
+                {% if error %}
+                <p class="form-error">{{ error }}</p>
+                {% endif %}
+                {% if success %}
+                <p class="form-success">{{ success }}</p>
+                {% endif %}
             </header>
             <main>
                 <p>Edit your profile here</p>
-                <form>
+
+                <form action="{{ url_for('profile') }}" method="POST">
+                    <input type="hidden" name="action" value="change-email">
                     <details>
                         <summary>Change email</summary>
                         <div class="details-content">
                             <div class="field-column">
                                 <label for="current-email">Current email</label>
-                                <input type="email" id="current-email" name="current-email" placeholder="Enter current email">
+                                <input type="email" id="current-email" name="current-email" placeholder="Enter current email" required>
                             </div>
                             <div class="field-column">
                                 <label for="desired-email">Desired email</label>
-                                <input type="email" id="desired-email" name="desired-email" placeholder="Enter desired email">
+                                <input type="email" id="desired-email" name="desired-email" placeholder="Enter desired email" required>
                             </div>
+                            <button type="submit" class="btn">Save email</button>
                         </div>
                     </details>
+                </form>
+
+                <form action="{{ url_for('profile') }}" method="POST">
+                    <input type="hidden" name="action" value="change-username">
                     <details>
                         <summary>Change username</summary>
                         <div class="details-content">
                             <div class="field-column">
                                 <label for="current-username">Current username</label>
-                                <input type="text" id="current-username" name="current-username" placeholder="Enter current username">
+                                <input type="text" id="current-username" name="current-username" placeholder="Enter current username" required>
                             </div>
                             <div class="field-column">
                                 <label for="desired-username">Desired username</label>
-                                <input type="text" id="desired-username" name="desired-username" placeholder="Enter desired username">
+                                <input type="text" id="desired-username" name="desired-username" placeholder="Enter desired username" pattern="[\w\-]+" title="Letters, numbers, hyphens, and underscores only." required>
                             </div>
+                            <button type="submit" class="btn">Save username</button>
                         </div>
                     </details>
+                </form>
+
+                <form action="{{ url_for('profile') }}" method="POST">
+                    <input type="hidden" name="action" value="change-password">
                     <details>
                         <summary>Change password</summary>
                         <div class="details-content">
                             <div class="field-column">
                                 <label for="current-password">Current password</label>
-                                <input type="password" id="current-password" name="current-password" placeholder="Enter current password">
+                                <div class="password-wrapper">
+                                    <input type="password" id="current-password" name="current-password" placeholder="Enter current password" required>
+                                    <button type="button" class="toggle-password" data-target="current-password" aria-label="Show password">
+                                        <img src="{{ url_for('static', filename='eye.svg') }}" alt="Show password">
+                                    </button>
+                                </div>
                             </div>
                             <div class="field-column">
                                 <label for="desired-password">Desired password</label>
-                                <input type="password" id="desired-password" name="desired-password" placeholder="Enter desired password">
+                                <div class="password-wrapper">
+                                    <input type="password" id="desired-password" name="desired-password" placeholder="8-14 characters, needs 1 letter and 1 number" minlength="8" maxlength="14" required>
+                                    <button type="button" class="toggle-password" data-target="desired-password" aria-label="Show password">
+                                        <img src="{{ url_for('static', filename='eye.svg') }}" alt="Show password">
+                                    </button>
+                                </div>
                             </div>
                             <div class="field-column">
                                 <label for="repeat-desired-password">Repeat password</label>
-                                <input type="password" id="repeat-desired-password" name="repeat-desired-password" placeholder="Repeat desired password">
+                                <div class="password-wrapper">
+                                    <input type="password" id="repeat-desired-password" name="repeat-desired-password" placeholder="Repeat desired password" minlength="8" maxlength="14" required>
+                                    <button type="button" class="toggle-password" data-target="repeat-desired-password" aria-label="Show password">
+                                        <img src="{{ url_for('static', filename='eye.svg') }}" alt="Show password">
+                                    </button>
+                                </div>
                             </div>
+                            <button type="submit" class="btn">Save password</button>
                         </div>
                     </details>
-                    <button type="submit" class="btn">Save</button>
                 </form>
-                <a href="login.html" class="btn">Log out</a>
-                <button type="button" class="btn delete-account" disabled>
-                        Delete account
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 1a5 5 0 00-5 5v3H5a2 2 0 00-2 2v10a2 2 0 002 2h14a2 2 0 002-2V11a2 2 0 00-2-2h-2V6a5 5 0 00-5-5zm3 8H9V6a3 3 0 016 0v3z"/>
-                        </svg>
-                    </button>
+                <form action="{{ url_for('profile') }}" method="POST">
+                    <input type="hidden" name="action" value="delete-account">
+                    <details>
+                        <summary>Delete account</summary>
+                        <div class="details-content">
+                            <div class="field-column">
+                                <label for="delete-password">Password</label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="delete-password" name="delete-password" placeholder="Enter password" required>
+                                    <button type="button" class="toggle-password" data-target="delete-password" aria-label="Show password">
+                                        <img src="{{ url_for('static', filename='eye.svg') }}" alt="Show password">
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="field-row">
+                                <label for="seance-confirm">I understand no digital séance can bring my data back</label>
+                                <input type="checkbox" id="seance-confirm" name="seance-confirm" required>
+                            </div>
+                            <button type="submit" class="btn delete-account">Delete account</button>
+                        </div>
+                    </details>
+                </form>
             </main>
             <nav class="bottom-nav">
                 <a href="{{ url_for('home') }}" class="nav-item">
@@ -93,5 +142,25 @@
             </nav>
         </div>
     </div>
+    <script>
+    document.querySelectorAll('.toggle-password').forEach(button => {
+        const img = button.querySelector('img');
+        button.addEventListener('click', () => {
+            const targetId = button.getAttribute('data-target');
+            const input = document.getElementById(targetId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                img.src = "{{ url_for('static', filename='eye-off.svg') }}";
+                img.alt = 'Hide password';
+                button.setAttribute('aria-label', 'Hide password');
+            } else {
+                input.type = 'password';
+                img.src = "{{ url_for('static', filename='eye.svg') }}";
+                img.alt = 'Show password';
+                button.setAttribute('aria-label', 'Show password');
+            }
+        });
+    });
+    </script>
 </body>
 </html>

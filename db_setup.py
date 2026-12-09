@@ -44,13 +44,17 @@ cursor.execute('''
 CREATE TABLE IF NOT EXISTS lifestyle_factors (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     log_entry_id INTEGER NOT NULL,
-    sleep_hours INTEGER,
-    sleep_minutes INTEGER,
-    sleep_quality TEXT,
+    inadequate_sleep BOOLEAN,
+    poor_sleep_quality BOOLEAN,
     stress TEXT,
     illness BOOLEAN,
     menstruation BOOLEAN,
     routine_disruption BOOLEAN,
+    missed_levothyroxine BOOLEAN,
+    missed_hrt BOOLEAN,
+    missed_glp1 BOOLEAN,
+    missed_calcitriol BOOLEAN,
+    vaccinations BOOLEAN,
     exercise TEXT,
     FOREIGN KEY (log_entry_id) REFERENCES log_entries(id)
 )
@@ -111,19 +115,12 @@ for trigger in diet_trigger_list:
 
 medication_list = [
     ('levothyroxine', 'prescription'),
-    ('desiccated thyroid hormone', 'prescription'),
-    ('liothyronine', 'prescription'),
-    ('tymlos', 'prescription'),
+    ('hormones (HRT)', 'prescription'),
     ('GLP-1', 'prescription'),
+    ('calcitriol', 'prescription'),
     ('selenium', 'supplement'),
     ('vitamin D', 'supplement'),
-    ('zinc', 'supplement'),
     ('magnesium', 'supplement'),
-    ('myo-inositol', 'supplement'),
-    ('iron', 'supplement'),
-    ('ashwagandha', 'supplement'),
-    ('omega-3', 'supplement'),
-    ('probiotics', 'supplement'),
     ('LDN', 'supplement'),
 ]
 

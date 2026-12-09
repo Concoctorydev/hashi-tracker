@@ -5,135 +5,165 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-    <title>Hashi Tracker Prototype</title>
+    <title>HashiTracker</title>
 </head>
 <body>
     <div class="page-background">
         <div class="page-content">
             <header>
                 <h1>Hi, {{ username }}! Log your entries here.</h1>
+
+                {% if error %}
+                <p class="form-error">{{ error }}</p>
+                {% endif %}
             </header>
             <main>
-                <form>
+                <form action="/home" method="POST">
                     <details>
                         <summary>Symptoms</summary>
                             <div class="details-content">
-                                <div class="field-row">
-                                    <label for="fatigue">Fatigue</label>
-                                    <select id="fatigue" name="fatigue">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="fatigue-check">Fatigue</label>
+                                        <input type="checkbox" id="fatigue-check" name="fatigue-check" class="symptom-toggle" data-target="fatigue-severity">
+                                    </div>
+                                    <div class="severity-options" id="fatigue-severity" style="display: none;">
+                                        <label><input type="radio" name="fatigue" value="mild"> Mild</label>
+                                        <label><input type="radio" name="fatigue" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="fatigue" value="severe"> Severe</label>
+                                    </div>
                                 </div>
-                                <div class="field-row">
-                                    <label for="brain-fog">Brain Fog</label>
-                                    <select id="brain-fog" name="brain-fog">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="brain-fog-check">Brain Fog</label>
+                                        <input type="checkbox" id="brain-fog-check" name="brain-fog-check" class="symptom-toggle" data-target="brain-fog-severity">
+                                    </div>
+                                    <div class="severity-options" id="brain-fog-severity" style="display: none;">
+                                        <label><input type="radio" name="brain-fog" value="mild"> Mild</label>
+                                        <label><input type="radio" name="brain-fog" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="brain-fog" value="severe"> Severe</label>
+                                    </div>
                                 </div>
-                                <div class="field-row">
-                                    <label for="constipation">Constipation</label>
-                                    <select id="constipation" name="constipation">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="constipation-check">Constipation</label>
+                                        <input type="checkbox" id="constipation-check" name="constipation-check" class="symptom-toggle" data-target="constipation-severity">
+                                    </div>
+                                    <div class="severity-options" id="constipation-severity" style="display: none;">
+                                        <label><input type="radio" name="constipation" value="mild"> Mild</label>
+                                        <label><input type="radio" name="constipation" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="constipation" value="severe"> Severe</label>
+                                    </div>
                                 </div>
-                                <div class="field-row">
-                                    <label for="muscle-aches">Muscle aches/weakness</label>
-                                    <select id="muscle-aches" name="muscle-aches">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="muscle-aches-check">Muscle aches/weakness</label>
+                                        <input type="checkbox" id="muscle-aches-check" name="muscle-aches-check" class="symptom-toggle" data-target="muscle-aches-severity">
+                                    </div>
+                                    <div class="severity-options" id="muscle-aches-severity" style="display: none;">
+                                        <label><input type="radio" name="muscle-aches" value="mild"> Mild</label>
+                                        <label><input type="radio" name="muscle-aches" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="muscle-aches" value="severe"> Severe</label>
+                                    </div>
                                 </div>
-                                <div class="field-row">
-                                    <label for="joint-pain">Joint pain/stiffness</label>
-                                    <select id="joint-pain" name="joint-pain">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="joint-pain-check">Joint pain/stiffness</label>
+                                        <input type="checkbox" id="joint-pain-check" name="joint-pain-check" class="symptom-toggle" data-target="joint-pain-severity">
+                                    </div>
+                                    <div class="severity-options" id="joint-pain-severity" style="display: none;">
+                                        <label><input type="radio" name="joint-pain" value="mild"> Mild</label>
+                                        <label><input type="radio" name="joint-pain" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="joint-pain" value="severe"> Severe</label>
+                                    </div>
                                 </div>
-                                <div class="field-row">
-                                    <label for="bone-pain">Bone pain</label>
-                                    <select id="bone-pain" name="bone-pain">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="bone-pain-check">Bone pain</label>
+                                        <input type="checkbox" id="bone-pain-check" name="bone-pain-check" class="symptom-toggle" data-target="bone-pain-severity">
+                                    </div>
+                                    <div class="severity-options" id="bone-pain-severity" style="display: none;">
+                                        <label><input type="radio" name="bone-pain" value="mild"> Mild</label>
+                                        <label><input type="radio" name="bone-pain" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="bone-pain" value="severe"> Severe</label>
+                                    </div>
                                 </div>
-                                <div class="field-row">
-                                    <label for="cold-intolerance">Cold intolerance</label>
-                                    <select id="cold-intolerance" name="cold-intolerance">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="cold-intolerance-check">Cold intolerance</label>
+                                        <input type="checkbox" id="cold-intolerance-check" name="cold-intolerance-check" class="symptom-toggle" data-target="cold-intolerance-severity">
+                                    </div>
+                                    <div class="severity-options" id="cold-intolerance-severity" style="display: none;">
+                                        <label><input type="radio" name="cold-intolerance" value="mild"> Mild</label>
+                                        <label><input type="radio" name="cold-intolerance" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="cold-intolerance" value="severe"> Severe</label>
+                                    </div>
                                 </div>
-                                <div class="field-row">
-                                    <label for="depression">Depression</label>
-                                    <select id="depression" name="depression">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="depression-check">Depression</label>
+                                        <input type="checkbox" id="depression-check" name="depression-check" class="symptom-toggle" data-target="depression-severity">
+                                    </div>
+                                    <div class="severity-options" id="depression-severity" style="display: none;">
+                                        <label><input type="radio" name="depression" value="mild"> Mild</label>
+                                        <label><input type="radio" name="depression" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="depression" value="severe"> Severe</label>
+                                    </div>
                                 </div>
-                                <div class="field-row">
-                                    <label for="hair-loss">Hair loss</label>
-                                    <select id="hair-loss" name="hair-loss">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="hair-loss-check">Hair loss</label>
+                                        <input type="checkbox" id="hair-loss-check" name="hair-loss-check" class="symptom-toggle" data-target="hair-loss-severity">
+                                    </div>
+                                    <div class="severity-options" id="hair-loss-severity" style="display: none;">
+                                        <label><input type="radio" name="hair-loss" value="mild"> Mild</label>
+                                        <label><input type="radio" name="hair-loss" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="hair-loss" value="severe"> Severe</label>
+                                    </div>
                                 </div>
-                                <div class="field-row">
-                                    <label for="dry-skin">Dry skin</label>
-                                    <select id="dry-skin" name="dry-skin">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="dry-skin-check">Dry skin</label>
+                                        <input type="checkbox" id="dry-skin-check" name="dry-skin-check" class="symptom-toggle" data-target="dry-skin-severity">
+                                    </div>
+                                    <div class="severity-options" id="dry-skin-severity" style="display: none;">
+                                        <label><input type="radio" name="dry-skin" value="mild"> Mild</label>
+                                        <label><input type="radio" name="dry-skin" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="dry-skin" value="severe"> Severe</label>
+                                    </div>
                                 </div>
-                                <div class="field-row">
-                                    <label for="irregular-periods">Irregular/heavy periods</label>
-                                    <select id="irregular-periods" name="irregular-periods">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="irregular-periods-check">Irregular/heavy periods</label>
+                                        <input type="checkbox" id="irregular-periods-check" name="irregular-periods-check" class="symptom-toggle" data-target="irregular-periods-severity">
+                                    </div>
+                                    <div class="severity-options" id="irregular-periods-severity" style="display: none;">
+                                        <label><input type="radio" name="irregular-periods" value="mild"> Mild</label>
+                                        <label><input type="radio" name="irregular-periods" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="irregular-periods" value="severe"> Severe</label>
+                                    </div>
                                 </div>
-                                <div class="field-row">
-                                    <label for="puffy-face">Puffy face/eyes</label>
-                                    <select id="puffy-face" name="puffy-face">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="puffy-face-check">Puffy face/eyes</label>
+                                        <input type="checkbox" id="puffy-face-check" name="puffy-face-check" class="symptom-toggle" data-target="puffy-face-severity">
+                                    </div>
+                                    <div class="severity-options" id="puffy-face-severity" style="display: none;">
+                                        <label><input type="radio" name="puffy-face" value="mild"> Mild</label>
+                                        <label><input type="radio" name="puffy-face" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="puffy-face" value="severe"> Severe</label>
+                                    </div>
                                 </div>
-                                <div class="field-row">
-                                    <label for="decreased-sex-drive">Decreased sex drive</label>
-                                    <select id="decreased-sex-drive" name="decreased-sex-drive">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="decreased-sex-drive-check">Decreased sex drive</label>
+                                        <input type="checkbox" id="decreased-sex-drive-check" name="decreased-sex-drive-check" class="symptom-toggle" data-target="decreased-sex-drive-severity">
+                                    </div>
+                                    <div class="severity-options" id="decreased-sex-drive-severity" style="display: none;">
+                                        <label><input type="radio" name="decreased-sex-drive" value="mild"> Mild</label>
+                                        <label><input type="radio" name="decreased-sex-drive" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="decreased-sex-drive" value="severe"> Severe</label>
+                                    </div>
                                 </div>
                             </div>
                     </details>
@@ -141,43 +171,23 @@
                         <summary>Lifestyle factors</summary>
                             <div class="details-content">
                                 <div class="field-row">
-                                    <label for="sleep-hours">Sleep (hours/minutes)</label>
-                                    <select id="sleep-hours" name="sleep-hours">
-                                        <option value="0">0</option>
-                                        <option value="1">1</option>
-                                        <option value="2">2</option>
-                                        <option value="3">3</option>
-                                        <option value="4">4</option>
-                                        <option value="5">5</option>
-                                        <option value="6">6</option>
-                                        <option value="7">7</option>
-                                        <option value="8">8</option>
-                                        <option value="9">9</option>
-                                        <option value="10+">10+</option>
-                                    </select>
-                                    <select id="sleep-minutes" name="sleep-minutes">
-                                        <option value="0">:00</option>
-                                        <option value="15">:15</option>
-                                        <option value="30">:30</option>
-                                        <option value="45">:45</option>
-                                    </select>
+                                    <label for="inadequate-sleep">Inadequate sleep duration (&lt;6 hours)</label>
+                                    <input type="checkbox" id="inadequate-sleep" name="inadequate-sleep">
                                 </div>
                                 <div class="field-row">
-                                    <label for="sleep-quality">Sleep (quality)</label>
-                                    <select id="sleep-quality" name="sleep-quality">
-                                        <option value="poor">Poor</option>
-                                        <option value="fair">Fair</option>
-                                        <option value="good">Good</option>
-                                    </select>
+                                    <label for="poor-sleep-quality">Poor sleep quality (restless, frequent waking)</label>
+                                    <input type="checkbox" id="poor-sleep-quality" name="poor-sleep-quality">
                                 </div>
-                                <div class="field-row">
-                                    <label for="stress">Stress</label>
-                                    <select id="stress" name="stress">
-                                        <option value="none">None</option>
-                                        <option value="mild">Mild</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="severe">Severe</option>
-                                    </select>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="stress-check">Stress</label>
+                                        <input type="checkbox" id="stress-check" name="stress-check" class="symptom-toggle" data-target="stress-severity">
+                                    </div>
+                                    <div class="severity-options" id="stress-severity" style="display: none;">
+                                        <label><input type="radio" name="stress" value="mild"> Mild</label>
+                                        <label><input type="radio" name="stress" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="stress" value="severe"> Severe</label>
+                                    </div>
                                 </div>
                                 <div class="field-row">
                                     <label for="illness">Illness</label>
@@ -188,17 +198,39 @@
                                     <input type="checkbox" id="menstruation" name="menstruation">
                                 </div>
                                 <div class="field-row">
-                                    <label for="routine-disruption">Routine Disruption</label>
+                                    <label for="routine-disruption">Unusual routine disruption (travel, schedule change, etc.)</label>
                                     <input type="checkbox" id="routine-disruption" name="routine-disruption">
                                 </div>
                                 <div class="field-row">
-                                    <label for="exercise">Exercise</label>
-                                    <select id="exercise" name="exercise">
-                                        <option value="none">None</option>
-                                        <option value="light">Light</option>
-                                        <option value="moderate">Moderate</option>
-                                        <option value="intense">Intense</option>
-                                    </select>
+                                    <label for="missed-levothyroxine">Missed levothyroxine</label>
+                                    <input type="checkbox" id="missed-levothyroxine" name="missed-levothyroxine">
+                                </div>
+                                <div class="field-row">
+                                    <label for="missed-hrt">Missed hormones (HRT)</label>
+                                    <input type="checkbox" id="missed-hrt" name="missed-hrt">
+                                </div>
+                                <div class="field-row">
+                                    <label for="missed-glp1">Missed GLP-1</label>
+                                    <input type="checkbox" id="missed-glp1" name="missed-glp1">
+                                </div>
+                                <div class="field-row">
+                                    <label for="missed-calcitriol">Missed calcitriol</label>
+                                    <input type="checkbox" id="missed-calcitriol" name="missed-calcitriol">
+                                </div>
+                                <div class="field-row">
+                                    <label for="vaccinations">Got vaccinations</label>
+                                    <input type="checkbox" id="vaccinations" name="vaccinations">
+                                </div>
+                                <div class="symptom-item">
+                                    <div class="field-row">
+                                        <label for="exercise-check">Exercise</label>
+                                        <input type="checkbox" id="exercise-check" name="exercise-check" class="symptom-toggle" data-target="exercise-intensity">
+                                    </div>
+                                    <div class="severity-options" id="exercise-intensity" style="display: none;">
+                                        <label><input type="radio" name="exercise" value="light"> Light</label>
+                                        <label><input type="radio" name="exercise" value="moderate"> Moderate</label>
+                                        <label><input type="radio" name="exercise" value="intense"> Intense</label>
+                                    </div>
                                 </div>
                             </div>
                     </details>
@@ -252,43 +284,19 @@
                             <div class="details-content">
                                 <div class="field-row">
                                     <label for="levothyroxine">Levothyroxine</label>
-                                    <select id="levothyroxine" name="levothyroxine">
-                                        <option value="on-time">Taken on time</option>
-                                        <option value="late">Taken late</option>
-                                        <option value="missed">Missed</option>
-                                    </select>
+                                    <input type="checkbox" id="levothyroxine" name="levothyroxine">
                                 </div>
                                 <div class="field-row">
-                                    <label for="desiccated-thyroid-hormone">Desiccated thyroid hormone</label>
-                                    <select id="desiccated-thyroid-hormone" name="desiccated-thyroid-hormone">
-                                        <option value="on-time">Taken on time</option>
-                                        <option value="late">Taken late</option>
-                                        <option value="missed">Missed</option>
-                                    </select>
-                                </div>
-                                <div class="field-row">
-                                    <label for="liothyronine">Liothyronine (T3)</label>
-                                    <select id="liothyronine" name="liothyronine">
-                                        <option value="on-time">Taken on time</option>
-                                        <option value="late">Taken late</option>
-                                        <option value="missed">Missed</option>
-                                    </select>
-                                </div>
-                                <div class="field-row">
-                                    <label for="tymlos">Tymlos</label>
-                                    <select id="tymlos" name="tymlos">
-                                        <option value="on-time">Taken on time</option>
-                                        <option value="late">Taken late</option>
-                                        <option value="missed">Missed</option>
-                                    </select>
+                                    <label for="hrt">Hormones (HRT)</label>
+                                    <input type="checkbox" id="hrt" name="hrt">
                                 </div>
                                 <div class="field-row">
                                     <label for="glp1">GLP-1</label>
-                                    <select id="glp1" name="glp1">
-                                        <option value="on-time">Taken on time</option>
-                                        <option value="late">Taken late</option>
-                                        <option value="missed">Missed</option>
-                                    </select>
+                                    <input type="checkbox" id="glp1" name="glp1">
+                                </div>
+                                <div class="field-row">
+                                    <label for="calcitriol">Calcitriol</label>
+                                    <input type="checkbox" id="calcitriol" name="calcitriol">
                                 </div>
                                 <div class="field-row">
                                     <label for="selenium">Selenium</label>
@@ -299,32 +307,8 @@
                                     <input type="checkbox" id="vit-d" name="vit-d">
                                 </div>
                                 <div class="field-row">
-                                    <label for="zinc">Zinc</label>
-                                    <input type="checkbox" id="zinc" name="zinc">
-                                </div>
-                                <div class="field-row">
                                     <label for="magnesium">Magnesium</label>
                                     <input type="checkbox" id="magnesium" name="magnesium">
-                                </div>
-                                <div class="field-row">
-                                    <label for="myo-inositol">Myo-inositol</label>
-                                    <input type="checkbox" id="myo-inositol" name="myo-inositol">
-                                </div>
-                                <div class="field-row">
-                                    <label for="iron">Iron</label>
-                                    <input type="checkbox" id="iron" name="iron">
-                                </div>
-                                <div class="field-row">
-                                    <label for="ashwagandha">Ashwagandha</label>
-                                    <input type="checkbox" id="ashwagandha" name="ashwagandha">
-                                </div>
-                                <div class="field-row">
-                                    <label for="omega-3">Omega-3 fatty acids</label>
-                                    <input type="checkbox" id="omega-3" name="omega-3">
-                                </div>
-                                <div class="field-row">
-                                    <label for="probiotics">Probiotics</label>
-                                    <input type="checkbox" id="probiotics" name="probiotics">
                                 </div>
                                 <div class="field-row">
                                     <label for="ldn">Low dose naltrexone (LDN)</label>
@@ -333,8 +317,11 @@
                             </div>
                     </details>
                     <button type="submit" class="btn">Submit</button>
-                    <button type="button" class="btn">Clear</button>
+                    <button type="reset" class="btn">Clear</button>
                 </form>
+                {% if last_logged %}
+                <p>Last logged: {{ last_logged }}</p>
+                {% endif %}
             </main>
             <nav class="bottom-nav">
                 <a href="{{ url_for('home') }}" class="nav-item">
@@ -360,5 +347,56 @@
             </nav>
         </div>
     </div>
+    <script>
+    document.querySelectorAll('.symptom-toggle').forEach(checkbox => {
+        checkbox.addEventListener('change', () => {
+            const targetId = checkbox.getAttribute('data-target');
+            const options = document.getElementById(targetId);
+            options.style.display = checkbox.checked ? 'block' : 'none';
+
+            if (!checkbox.checked) {
+                options.classList.remove('needs-selection');
+            }
+        });
+    });
+
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+            const group = radio.closest('.severity-options');
+            if (group) {
+                group.classList.remove('needs-selection');
+            }
+        });
+    });
+
+    document.querySelector('form').addEventListener('reset', () => {
+        document.querySelectorAll('.severity-options').forEach(options => {
+            options.style.display = 'none';
+            options.classList.remove('needs-selection');
+        });
+    });
+
+    document.querySelector('form').addEventListener('submit', (event) => {
+        let hasMissing = false;
+
+        document.querySelectorAll('.symptom-toggle').forEach(checkbox => {
+            if (checkbox.checked) {
+                const targetId = checkbox.getAttribute('data-target');
+                const options = document.getElementById(targetId);
+                const selected = options.querySelector('input[type="radio"]:checked');
+                if (!selected) {
+                    options.classList.add('needs-selection');
+                    hasMissing = true;
+                } else {
+                    options.classList.remove('needs-selection');
+                }
+            }
+        });
+
+        if (hasMissing) {
+            event.preventDefault();
+        }
+    });
+    </script>
 </body>
 </html>

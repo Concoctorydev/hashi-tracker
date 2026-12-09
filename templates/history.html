@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-    <title>Hashi Tracker Prototype</title>
+    <title>HashiTracker</title>
 </head>
 <body>
     <div class="page-background">
@@ -14,9 +14,9 @@
             </header>
             <main>
                 <p>Take a peek at your logging history here:</p>
-                <form class="history-form">
+                <form action="{{ url_for('history') }}" method="POST" class="history-form">
                     <div class="field-row">
-                        <input type="radio" id="days-from-current-radio" name="history-type" value="days-from-current">
+                        <input type="radio" id="days-from-current-radio" name="history-type" value="days-from-current" {% if history_type == 'days-from-current' %}checked{% endif %}>
                         <label for="days-from-current-radio">Select lookback period</label>
                     </div>
                     <select id="days-from-current-select" name="days-from-current">
@@ -32,15 +32,46 @@
                     </div>
 
                     <div class="field-row">
-                        <input type="radio" id="calendar-pick-radio" name="history-type" value="calendar-pick">
-                        <label for="calendar-pick-radio">Pick date(s) on calendar</label>
+                        <input type="radio" id="calendar-pick-radio" name="history-type" value="calendar-pick" {% if history_type == 'calendar-pick' %}checked{% endif %}>
+                        <label for="calendar-pick-radio">Pick a date or date range</label>
                     </div>
-                    <div id="calendar-picker-placeholder" class="calendar-picker-placeholder">
-                        <!-- calendar-based single/range picker goes here later -->
+                    <div class="field-row">
+                        <label for="start-date">Start date</label>
+                        <input type="date" id="start-date" name="start-date">
+                    </div>
+                    <div class="field-row">
+                        <label for="end-date">End date (optional, for a range)</label>
+                        <input type="date" id="end-date" name="end-date">
                     </div>
 
-                    <button class="btn">Show history</button>
+                    <button type="submit" class="btn">Show history</button>
                 </form>
+
+                {% if entries %}
+                <div class="details-content">
+                    {% for entry in entries %}
+                    <details>
+                        <summary>{{ entry.time }}</summary>
+                        <div class="details-content entry-details">
+                            {% for symptom in entry.symptoms %}
+                            <p>{{ symptom.name }}: {{ symptom.severity }}</p>
+                            {% endfor %}
+                            {% for factor in entry.lifestyle %}
+                            <p>{{ factor }}</p>
+                            {% endfor %}
+                            {% for trigger in entry.diet %}
+                            <p>{{ trigger }}</p>
+                            {% endfor %}
+                            {% for med in entry.medications %}
+                            <p>{{ med }}</p>
+                            {% endfor %}
+                        </div>
+                    </details>
+                    {% endfor %}
+                </div>
+                {% elif searched %}
+                <p>No entries found for that period.</p>
+                {% endif %}
             </main>
             <nav class="bottom-nav">
                 <a href="{{ url_for('home') }}" class="nav-item">

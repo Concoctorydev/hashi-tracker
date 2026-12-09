@@ -20,30 +20,16 @@ body {
 /* FONT-FACE */
 
 @font-face {
-    font-family: 'Charm';
-    src: url('Charm-Bold.ttf') format('truetype');
-    font-weight: 700;
+    font-family: 'Nunito';
+    src: url('Nunito-VariableFont_wght.ttf') format('truetype-variations');
+    font-weight: 200 1000;
     font-style: normal;
 }
 
 @font-face {
-    font-family: 'Charm';
-    src: url('Charm-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Fraunces';
-    src: url('Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf') format('truetype-variations');
-    font-weight: 100 900;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: 'Fraunces';
-    src: url('Fraunces-Italic-VariableFont_SOFT,WONK,opsz,wght.ttf') format('truetype-variations');
-    font-weight: 100 900;
+    font-family: 'Nunito';
+    src: url('Nunito-Italic-VariableFont_wght.ttf') format('truetype-variations');
+    font-weight: 200 1000;
     font-style: italic;
 }
 
@@ -63,8 +49,8 @@ body {
 /* TYPOGRAPHY */
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
 }
 
 h1 {
@@ -72,9 +58,9 @@ h1 {
 }
 
 .wordmark {
-    font-family: 'Charm', cursive;
+    font-family: 'Nunito', sans-serif;
     font-size: 3rem;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 main {
@@ -157,12 +143,15 @@ input[type="checkbox"] {
     width: 20px;
     height: 20px;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 input[type="radio"] {
     width: 20px;
     height: 20px;
     cursor: pointer;
+    flex-shrink: 0;
+
 }
 
 form .btn {
@@ -318,6 +307,12 @@ footer nav {
     display: block;
 }
 
+.severity-options.needs-selection {
+    border: 2px solid crimson;
+    border-radius: 6px;
+    padding: 0.5rem;
+}
+
 .history-form {
     text-align: left;
 }
@@ -325,6 +320,19 @@ footer nav {
 .history-form .field-row {
     justify-content: flex-start;
     gap: 0.75rem;
+}
+
+.history-form input[type="date"] {
+    width: 150px;
+}
+
+.history-form .field-row label {
+    width: 160px;
+    flex-shrink: 0;
+}
+
+.entry-details p {
+    margin: 0.25rem 0;
 }
 
 .or-divider {
@@ -340,6 +348,11 @@ footer nav {
     content: "";
     flex: 1;
     border-bottom: 1px solid #393939;
+}
+
+.form-success {
+    color: #27500A;
+    font-weight: bold;
 }
 
 .delete-account {
