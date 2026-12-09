@@ -4,6 +4,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import re
 from dotenv import load_dotenv
 import os
+from datetime import date
 
 app = Flask(__name__)
 load_dotenv()
@@ -92,15 +93,30 @@ def login():
 
     return render_template('login.html')
 
+
 @app.route('/recovery')
 def recovery():
     return render_template('recovery.html')
 
-@app.route('/home')
+
+@app.route('/home', methods=['GET', 'POST'])
 def home():
     user_id = session.get('user_id')
+    
     if user_id is None:
         return redirect(url_for('login'))
+
+    if request.method == 'POST':
+        today = date.today()
+        flare_up = request.form.get('flare_up')
+        conn = sqlite3.connect('hashitracker.db')
+        cursor = conn.cursor()
+        cursor.execute('INSERT INTO log_entries (user_id, date, flare_up) VALUES (?, ?, ?)', (user_id, today, flare_up))
+        log_entry_id = cursor.lastrowid
+        conn.commit()
+        conn.close()
+        return redirect(url_for('home'))
+
 
     conn = sqlite3.connect('hashitracker.db')
     cursor = conn.cursor()
@@ -109,6 +125,7 @@ def home():
     conn.close()
 
     username = result[0]
+    
     return render_template('home.html', username=username)
 
 
