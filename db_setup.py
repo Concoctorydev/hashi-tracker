@@ -118,6 +118,7 @@ medication_list = [
     ('hormones (HRT)', 'prescription'),
     ('GLP-1', 'prescription'),
     ('calcitriol', 'prescription'),
+    ('mobic', 'prescription'),
     ('selenium', 'supplement'),
     ('vitamin D', 'supplement'),
     ('magnesium', 'supplement'),
