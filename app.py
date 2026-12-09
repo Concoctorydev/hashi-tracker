@@ -17,7 +17,7 @@ def signup():
         email = request.form['email'].lower().strip()
         username = request.form['username'].lower().strip()
         password = request.form['password'].strip()
-        repeat_password = request.form['repeat-password'].strip()
+        repeat_password = request.form['repeat_password'].strip()
 
         if not email or not username or not password or not repeat_password:
             return render_template('signup.html', error="All fields are required. Please go back and complete all fields.")
@@ -110,6 +110,7 @@ def home():
 
     username = result[0]
     return render_template('home.html', username=username)
+
 
 @app.route('/trends')
 def trends():
