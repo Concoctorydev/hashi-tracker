@@ -113,6 +113,17 @@ def home():
         cursor = conn.cursor()
         cursor.execute('INSERT INTO log_entries (user_id, date, flare_up) VALUES (?, ?, ?)', (user_id, today, flare_up))
         log_entry_id = cursor.lastrowid
+
+        cursor.execute('SELECT id, name FROM symptoms')
+        symptom_rows = cursor.fetchall()
+
+        for symptom_id, symptom_name in symptom_rows:
+            if symptom_name + '_check' in request.form:
+                severity = request.form.get(symptom_name)
+
+                if severity:
+                    cursor.execute('INSERT INTO logged_symptoms (log_entry_id, symptom_id, severity) VALUES (?, ?, ?)', (log_entry_id, symptom_id, severity))
+
         conn.commit()
         conn.close()
         return redirect(url_for('home'))
