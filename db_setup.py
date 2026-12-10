@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS lifestyle_factors (
     missed_glp1 BOOLEAN,
     missed_calcitriol BOOLEAN,
     missed_mobic BOOLEAN,
+    missed_trulance BOOLEAN,
     vaccinations BOOLEAN,
     exercise TEXT,
     FOREIGN KEY (log_entry_id) REFERENCES log_entries(id)
