@@ -98,6 +98,15 @@ CREATE TABLE IF NOT EXISTS logged_medications (
 )
 ''')
 
+cursor.execute('''
+CREATE TABLE IF NOT EXISTS logged_new_medications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    log_entry_id INTEGER NOT NULL,
+    name TEXT NOT NULL, 
+    FOREIGN KEY (log_entry_id) REFERENCES log_entries(id)
+    )
+''')
+
 symptom_list = [
     'fatigue', 'facial_flushing', 'brain_fog', 'constipation', 'muscle_aches', 'joint_pain',
     'bone_pain', 'cold_intolerance', 'depression', 'hair_loss', 'dry_skin',
