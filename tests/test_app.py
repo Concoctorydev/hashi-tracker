@@ -43,3 +43,34 @@ def test_home_post_creates_log_entry(client):
     conn.close()
 
     assert rows == [(1, 'mild')]
+
+def test_home_post_logs_symptoms(client):
+
+    conn = sqlite3.connect('hashitracker.db')
+    cursor = conn.cursor()
+    cursor.execute(
+        'INSERT INTO users (email, username, password_hash) VALUES (?, ?, ?)', ('test@example.com', 'testuser', 'testhash')
+    )
+
+    conn.commit()
+    conn.close()
+
+    with client.session_transaction() as sess:
+        sess['user_id'] = 1
+
+    response = client.post('/home', data={'fatigue_check': 'on', 'fatigue': 'moderate', 'brain_fog_check': 'on', 'brain_fog': 'mild'})
+
+    assert response.status_code == 302
+
+    conn = sqlite3.connect('hashitracker.db')
+    cursor = conn.cursor()
+    cursor.execute(
+        'SELECT symptoms.name, logged_symptoms.severity FROM logged_symptoms JOIN symptoms ON logged_symptoms.symptom_id = symptoms.id ORDER BY symptoms.name'
+    )
+
+    rows = cursor.fetchall()
+
+    conn.close()
+
+    assert rows == [('brain_fog', 'mild'), ('fatigue', 'moderate')]
+
