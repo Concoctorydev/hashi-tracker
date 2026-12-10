@@ -80,21 +80,19 @@ CREATE TABLE IF NOT EXISTS logged_diet_triggers (
 ''')
 
 cursor.execute('''
-CREATE TABLE IF NOT EXISTS medications (
+CREATE TABLE IF NOT EXISTS supplements (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL UNIQUE,
-    type TEXT NOT NULL
+    name TEXT NOT NULL UNIQUE
 )
 ''')
 
 cursor.execute('''
-CREATE TABLE IF NOT EXISTS logged_medications (
+CREATE TABLE IF NOT EXISTS logged_supplements (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     log_entry_id INTEGER NOT NULL,
-    medication_id INTEGER NOT NULL,
-    status TEXT,
+    supplement_id INTEGER NOT NULL,
     FOREIGN KEY (log_entry_id) REFERENCES log_entries(id),
-    FOREIGN KEY (medication_id) REFERENCES medications(id)
+    FOREIGN KEY (supplement_id) REFERENCES supplements(id)
 )
 ''')
 
@@ -125,14 +123,11 @@ for trigger in diet_trigger_list:
     cursor.execute('INSERT OR IGNORE INTO diet_triggers (name) VALUES (?)', (trigger,))
 
 supplement_list = [
-    ('selenium', 'supplement'),
-    ('vitamin_d', 'supplement'),
-    ('magnesium', 'supplement'),
-    ('ldn', 'supplement'),
+    'selenium', 'vitamin_d', 'magnesium', 'ldn',
 ]
 
-for name, med_type in supplement_list:
-    cursor.execute('INSERT OR IGNORE INTO medications (name, type) VALUES (?, ?)', (name, med_type))
+for supplement in supplement_list:
+    cursor.execute('INSERT OR IGNORE INTO supplements (name) VALUES (?)', (supplement,))
 
 conn.commit()
 conn.close()
