@@ -109,6 +109,8 @@ def home():
     if request.method == 'POST':
         today = date.today().isoformat()
         flare_up = request.form.get('flare_up')
+        if flare_up:
+            flare_up = int(flare_up)
         conn = sqlite3.connect('hashitracker.db')
         cursor = conn.cursor()
         cursor.execute('INSERT INTO log_entries (user_id, date, flare_up) VALUES (?, ?, ?)', (user_id, today, flare_up))
@@ -122,7 +124,7 @@ def home():
                 severity = request.form.get(symptom_name)
 
                 if severity:
-                    cursor.execute('INSERT INTO logged_symptoms (log_entry_id, symptom_id, severity) VALUES (?, ?, ?)', (log_entry_id, symptom_id, severity))
+                    cursor.execute('INSERT INTO logged_symptoms (log_entry_id, symptom_id, severity) VALUES (?, ?, ?)', (log_entry_id, symptom_id, int(severity)))
 
         conn.commit()
         conn.close()

@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS log_entries (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
     date DATE NOT NULL,
-    flare_up TEXT,
+    flare_up INTEGER,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id)
 )
@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS logged_symptoms (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     log_entry_id INTEGER NOT NULL,
     symptom_id INTEGER NOT NULL,
-    severity TEXT NOT NULL,
+    severity INTEGER NOT NULL,
     FOREIGN KEY (log_entry_id) REFERENCES log_entries(id),
     FOREIGN KEY (symptom_id) REFERENCES symptoms(id)
 )
@@ -47,7 +47,7 @@ CREATE TABLE IF NOT EXISTS lifestyle_factors (
     log_entry_id INTEGER NOT NULL,
     inadequate_sleep BOOLEAN,
     poor_sleep_quality BOOLEAN,
-    stress TEXT,
+    stress INTEGER,
     illness BOOLEAN,
     routine_disruption BOOLEAN,
     missed_levothyroxine BOOLEAN,
@@ -57,7 +57,7 @@ CREATE TABLE IF NOT EXISTS lifestyle_factors (
     missed_mobic BOOLEAN,
     missed_trulance BOOLEAN,
     vaccinations BOOLEAN,
-    exercise TEXT,
+    exercise INTEGER,
     FOREIGN KEY (log_entry_id) REFERENCES log_entries(id)
 )
 ''')

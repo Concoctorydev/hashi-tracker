@@ -30,7 +30,7 @@ def test_home_post_creates_log_entry(client):
     with client.session_transaction() as sess:
         sess['user_id'] = 1
 
-    response = client.post('/home', data={'flare_up': 'mild'})
+    response = client.post('/home', data={'flare_up': '1'})
     assert response.status_code == 302
 
     conn = sqlite3.connect('hashitracker.db')
@@ -42,7 +42,7 @@ def test_home_post_creates_log_entry(client):
 
     conn.close()
 
-    assert rows == [(1, 'mild')]
+    assert rows == [(1, 1)]
 
 def test_home_post_logs_symptoms(client):
 
@@ -58,7 +58,7 @@ def test_home_post_logs_symptoms(client):
     with client.session_transaction() as sess:
         sess['user_id'] = 1
 
-    response = client.post('/home', data={'fatigue_check': 'on', 'fatigue': 'moderate', 'brain_fog_check': 'on', 'brain_fog': 'mild'})
+    response = client.post('/home', data={'fatigue_check': 'on', 'fatigue': '2', 'brain_fog_check': 'on', 'brain_fog': '1'})
 
     assert response.status_code == 302
 
@@ -72,5 +72,5 @@ def test_home_post_logs_symptoms(client):
 
     conn.close()
 
-    assert rows == [('brain_fog', 'mild'), ('fatigue', 'moderate')]
+    assert rows == [('brain_fog', 1), ('fatigue', 2)]
 
