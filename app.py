@@ -107,7 +107,7 @@ def home():
         return redirect(url_for('login'))
 
     if request.method == 'POST':
-        today = date.today()
+        today = date.today().isoformat()
         flare_up = request.form.get('flare_up')
         conn = sqlite3.connect('hashitracker.db')
         cursor = conn.cursor()

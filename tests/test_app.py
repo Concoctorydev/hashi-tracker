@@ -17,3 +17,29 @@ def client(tmp_path, monkeypatch):
 def test_home_redirect_logout(client):
     response = client.get('/home')
     assert response.status_code == 302
+
+def test_home_post_creates_log_entry(client):
+    conn = sqlite3.connect('hashitracker.db')
+    cursor = conn.cursor()
+    cursor.execute(
+        'INSERT INTO users (email, username, password_hash) VALUES (?, ?, ?)', ('test@example.com', 'testuser', 'testhash')
+    )
+    conn.commit()
+    conn.close()
+
+    with client.session_transaction() as sess:
+        sess['user_id'] = 1
+
+    response = client.post('/home', data={'flare_up': 'mild'})
+    assert response.status_code == 302
+
+    conn = sqlite3.connect('hashitracker.db')
+    cursor = conn.cursor()
+    cursor.execute(
+        'SELECT user_id, flare_up FROM log_entries'
+    )
+    rows = cursor.fetchall()
+
+    conn.close()
+
+    assert rows == [(1, 'mild')]
