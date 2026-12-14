@@ -145,8 +145,10 @@ def home():
 
         conn = sqlite3.connect('hashitracker.db')
         cursor = conn.cursor()
-        cursor.execute('INSERT INTO log_entries (user_id, date, flare_up, inadequate_sleep, poor_sleep_quality, stress, illness, routine_disruption, missed_levothyroxine, missed_hrt, missed_glp1, missed_calcitriol, missed_mobic, missed_trulance, vaccinations, exercise) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', (user_id, today, flare_up, inadequate_sleep, poor_sleep_quality, stress, illness, routine_disruption, missed_levothyroxine, missed_hrt, missed_glp1, missed_calcitriol, missed_mobic, missed_trulance, vaccinations, exercise))
+        cursor.execute('INSERT INTO log_entries (user_id, date, flare_up) VALUES (?, ?, ?)', (user_id, today, flare_up))
         log_entry_id = cursor.lastrowid
+
+        cursor.execute('INSERT INTO lifestyle_factors (log_entry_id, inadequate_sleep, poor_sleep_quality, stress, illness, routine_disruption, missed_levothyroxine, missed_hrt, missed_glp1, missed_calcitriol, missed_mobic, missed_trulance, vaccinations, exercise) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', (log_entry_id, inadequate_sleep, poor_sleep_quality, stress, illness, routine_disruption, missed_levothyroxine, missed_hrt, missed_glp1, missed_calcitriol, missed_mobic, missed_trulance, vaccinations, exercise))
 
         cursor.execute('SELECT id, name FROM symptoms')
         symptom_rows = cursor.fetchall()
