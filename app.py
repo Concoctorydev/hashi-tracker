@@ -108,12 +108,44 @@ def home():
 
     if request.method == 'POST':
         today = date.today().isoformat()
-        flare_up = request.form.get('flare_up')
-        if flare_up:
-            flare_up = int(flare_up)
+        flare_up = 0
+        if 'flare_check' in request.form:
+            value = request.form.get('flare_up')
+            if value:
+                flare_up = int(value)
+
+        inadequate_sleep = 1 if 'inadequate_sleep' in request.form else 0
+        poor_sleep_quality = 1 if 'poor_sleep_quality' in request.form else 0 
+        illness = 1 if 'illness' in request.form else 0 
+        routine_disruption = 1 if 'routine_disruption' in request.form else 0 
+        missed_levothyroxine = 1 if 'missed_levothyroxine' in request.form else 0 
+        missed_hrt = 1 if 'missed_hrt' in request.form else 0 
+        missed_glp1 = 1 if 'missed_glp1' in request.form else 0 
+        missed_calcitriol = 1 if 'missed_calcitriol' in request.form else 0 
+        missed_mobic = 1 if 'missed_mobic' in request.form else 0 
+        missed_trulance = 1 if 'missed_trulance' in request.form else 0 
+        vaccinations = 1 if 'vaccinations' in request.form else 0 
+
+        stress = 0
+        if 'stress_check' in request.form:
+            value = request.form.get('stress')
+            if value:
+                stress = int(value)
+
+        exercise = 0
+        if 'exercise_check' in request.form:
+            value = request.form.get('exercise')
+            if value:
+                exercise = int(value)
+
+        new_medications = []
+        if 'new_medication_check' in request.form:
+            new_med_text = request.form.get('new_medication', '')
+            new_medications = new_med_text.split(',')
+
         conn = sqlite3.connect('hashitracker.db')
         cursor = conn.cursor()
-        cursor.execute('INSERT INTO log_entries (user_id, date, flare_up) VALUES (?, ?, ?)', (user_id, today, flare_up))
+        cursor.execute('INSERT INTO log_entries (user_id, date, flare_up, inadequate_sleep, poor_sleep_quality, stress, illness, routine_disruption, missed_levothyroxine, missed_hrt, missed_glp1, missed_calcitriol, missed_mobic, missed_trulance, vaccinations, exercise) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)', (user_id, today, flare_up, inadequate_sleep, poor_sleep_quality, stress, illness, routine_disruption, missed_levothyroxine, missed_hrt, missed_glp1, missed_calcitriol, missed_mobic, missed_trulance, vaccinations, exercise))
         log_entry_id = cursor.lastrowid
 
         cursor.execute('SELECT id, name FROM symptoms')
@@ -125,6 +157,11 @@ def home():
 
                 if severity:
                     cursor.execute('INSERT INTO logged_symptoms (log_entry_id, symptom_id, severity) VALUES (?, ?, ?)', (log_entry_id, symptom_id, int(severity)))
+
+        for med in new_medications:
+            med = med.strip()
+            if med:
+                cursor.execute('INSERT INTO logged_new_medications (log_entry_id, name) VALUES (?, ?)', (log_entry_id, med)) 
 
         conn.commit()
         conn.close()
