@@ -30,7 +30,7 @@ def test_home_post_creates_log_entry(client):
     with client.session_transaction() as sess:
         sess['user_id'] = 1
 
-    response = client.post('/home', data={'flare_up': '1'})
+    response = client.post('/home', data={'flare_check': 'on', 'flare_up': '1'})
     assert response.status_code == 302
 
     conn = sqlite3.connect('hashitracker.db')
