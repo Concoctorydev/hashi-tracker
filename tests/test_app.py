@@ -142,3 +142,33 @@ def test_home_post_logs_diet_triggers(client):
     assert rows == [('dairy',), ('gluten',), ('soy',)]
 
     conn.close()
+
+def test_home_post_logs_supplements(client):
+
+    conn = sqlite3.connect('hashitracker.db')
+    cursor = conn.cursor()
+    cursor.execute(
+        'INSERT INTO users (email, username, password_hash) VALUES (?, ?, ?)', ('test@example.com', 'testuser', 'testhash')
+    )
+
+    conn.commit()
+    conn.close()
+
+    with client.session_transaction() as sess:
+        sess['user_id'] = 1
+
+    response = client.post('/home', data={'selenium': 'on', 'vitamin_d': 'on'})
+
+    assert response.status_code == 302
+
+    conn = sqlite3.connect('hashitracker.db')
+    cursor = conn.cursor()
+    cursor.execute(
+        'SELECT supplements.name FROM logged_supplements JOIN supplements ON logged_supplements.supplement_id = supplements.id ORDER BY supplements.name'
+    )
+
+    rows = cursor.fetchall()
+
+    assert rows == [('selenium',), ('vitamin_d',)]
+
+    conn.close()
