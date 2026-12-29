@@ -176,6 +176,18 @@ def home():
                     'INSERT INTO logged_diet_triggers (log_entry_id, trigger_id) VALUES (?, ?)', (log_entry_id, trigger_id)
                 )
 
+
+        cursor.execute(
+            'SELECT id, name FROM supplements'
+        )
+        supplements_rows = cursor.fetchall()
+        
+        for supplement_id, supplement_name in supplements_rows:
+            if supplement_name in request.form:
+                cursor.execute(
+                    'INSERT INTO logged_supplements (log_entry_id, supplement_id) VALUES (?, ?)', (log_entry_id, supplement_id)
+                )
+
         conn.commit()
         conn.close()
         return redirect(url_for('home'))
