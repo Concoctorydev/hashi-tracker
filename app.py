@@ -219,8 +219,10 @@ def history():
     exercise_labels = {1: 'Light', 2: 'Moderate', 3: 'Intense'}
     lifestyle_names = ['inadequate_sleep', 'poor_sleep_quality', 'stress', 'illness', 'routine_disruption', 'missed_levothyroxine', 'missed_hrt', 'missed_glp1', 'missed_calcitriol', 'missed_mobic', 'missed_trulance', 'vaccinations', 'exercise']
     entries = []
+    searched = False
     history_type = 'days-from-current'
     if request.method == 'POST':
+        searched = True
         history_type = request.form.get('history-type')
 
         if history_type == 'calendar-pick':
@@ -296,7 +298,7 @@ def history():
 
         conn.close()
 
-    return render_template('history.html', entries=entries, history_type=history_type)
+    return render_template('history.html', entries=entries, history_type=history_type, searched=searched)
 
 @app.route('/profile')
 def profile():
