@@ -216,6 +216,7 @@ def history():
         return redirect(url_for('login'))
 
     severity_labels = {1: 'Mild', 2: 'Moderate', 3: 'Severe'}
+    exercise_labels = {1: 'Light', 2: 'Moderate', 3: 'Intense'}
     lifestyle_names = ['inadequate_sleep', 'poor_sleep_quality', 'stress', 'illness', 'routine_disruption', 'missed_levothyroxine', 'missed_hrt', 'missed_glp1', 'missed_calcitriol', 'missed_mobic', 'missed_trulance', 'vaccinations', 'exercise']
     entries = []
     if request.method == 'POST':
@@ -271,7 +272,12 @@ def history():
             lifestyle = []
             for factor_name, value in zip(lifestyle_names, lifestyle_row):
                 if value:
-                    lifestyle.append(factor_name.replace('_', ' ').capitalize())
+                    label = factor_name.replace('_', ' ').capitalize()
+                    if factor_name == 'stress':
+                        label = label + ': ' + severity_labels[value]
+                    elif factor_name == 'exercise':
+                        label = label + ': ' + exercise_labels[value]
+                    lifestyle.append(label)
 
             entries.append({'id' : entry_id, 'time' : entry_date, 'symptoms' : symptoms, 'diet': diet, 'supplements': supplements, 'new_medications': new_meds, 'lifestyle': lifestyle})
 
