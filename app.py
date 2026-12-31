@@ -225,14 +225,18 @@ def history():
 
         if history_type == 'calendar-pick':
             start_date = request.form.get('start-date')
+            end_date = request.form.get('end-date')
+            if not end_date:
+                end_date = start_date
         else:
             days = int(request.form.get('days-from-current'))
             start_date = (date.today() - timedelta(days=days)).isoformat()
+            end_date = date.today().isoformat()
 
         conn = sqlite3.connect('hashitracker.db')
         cursor = conn.cursor()
         cursor.execute(
-            'SELECT id, date, flare_up FROM log_entries WHERE user_id = ? AND date >= ? ORDER BY date DESC, id DESC', (user_id, start_date)
+            'SELECT id, date, flare_up FROM log_entries WHERE user_id = ? AND date >= ? AND date <= ? ORDER BY date DESC, id DESC', (user_id, start_date, end_date)
         )
 
         rows = cursor.fetchall()
