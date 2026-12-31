@@ -51,6 +51,9 @@
                     <details>
                         <summary>{{ entry.time }}</summary>
                         <div class="details-content entry-details">
+                            {% if entry.flare_up %}
+                            <p>Flare-up: {{ entry.flare_up }}</p>
+                            {% endif %}
                             {% for symptom in entry.symptoms %}
                             <p>{{ symptom.name }}: {{ symptom.severity }}</p>
                             {% endfor %}

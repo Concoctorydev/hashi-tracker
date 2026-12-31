@@ -226,13 +226,16 @@ def history():
         conn = sqlite3.connect('hashitracker.db')
         cursor = conn.cursor()
         cursor.execute(
-            'SELECT id, date FROM log_entries WHERE user_id = ? AND date >= ? ORDER BY date DESC, id DESC', (user_id, start_date)
+            'SELECT id, date, flare_up FROM log_entries WHERE user_id = ? AND date >= ? ORDER BY date DESC, id DESC', (user_id, start_date)
         )
 
         rows = cursor.fetchall()
 
+        for entry_id, entry_date, flare_up in rows:
+            flare_label = None
+            if flare_up:
+                flare_label = severity_labels[flare_up]
 
-        for entry_id, entry_date in rows:
             cursor.execute(
                 'SELECT symptoms.name, logged_symptoms.severity FROM logged_symptoms JOIN symptoms ON logged_symptoms.symptom_id = symptoms.id WHERE logged_symptoms.log_entry_id = ? ORDER BY symptoms.name', (entry_id,)
             )
@@ -279,7 +282,7 @@ def history():
                         label = label + ': ' + exercise_labels[value]
                     lifestyle.append(label)
 
-            entries.append({'id' : entry_id, 'time' : entry_date, 'symptoms' : symptoms, 'diet': diet, 'supplements': supplements, 'new_medications': new_meds, 'lifestyle': lifestyle})
+            entries.append({'id' : entry_id, 'time' : entry_date, 'symptoms' : symptoms, 'diet': diet, 'supplements': supplements, 'new_medications': new_meds, 'lifestyle': lifestyle, 'flare_up': flare_label})
 
         conn.close()
 
