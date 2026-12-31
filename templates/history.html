@@ -54,18 +54,33 @@
                             {% if entry.flare_up %}
                             <p>Flare-up: {{ entry.flare_up }}</p>
                             {% endif %}
+                            {% if entry.symptoms %}
+                            <h2>Symptoms</h2>
+                            {% endif %}
                             {% for symptom in entry.symptoms %}
                             <p>{{ symptom.name }}: {{ symptom.severity }}</p>
                             {% endfor %}
+                            {% if entry.lifestyle %}
+                            <h2>Lifestyle factors</h2>
+                            {% endif %}
                             {% for factor in entry.lifestyle %}
                             <p>{{ factor }}</p>
                             {% endfor %}
+                            {% if entry.diet %}
+                            <h2>Diet triggers</h2>
+                            {% endif %}
                             {% for trigger in entry.diet %}
                             <p>{{ trigger }}</p>
                             {% endfor %}
+                            {% if entry.supplements %}
+                            <h2>Supplements</h2>
+                            {% endif %}
                             {% for supplement in entry.supplements %}
                             <p>{{ supplement }}</p>
                             {% endfor %}
+                            {% if entry.new_medications %}
+                            <h2>New medications</h2>
+                            {% endif %}
                             {% for med in entry.new_medications %}
                             <p>{{ med }}</p>
                             {% endfor %}

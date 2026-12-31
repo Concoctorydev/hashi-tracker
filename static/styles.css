@@ -335,6 +335,11 @@ footer nav {
     margin: 0.25rem 0;
 }
 
+.entry-details h2 {
+    font-size: 1.1rem;
+    margin: 0.75rem 0 0;
+}
+
 .or-divider {
     display: flex;
     align-items: center;
