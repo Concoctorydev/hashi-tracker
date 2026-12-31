@@ -247,7 +247,17 @@ def history():
             for (trigger_name,) in trigger_rows:
                 diet.append(trigger_name.replace('_', ' ').capitalize())
 
-            entries.append({'id' : entry_id, 'time' : entry_date, 'symptoms' : symptoms, 'diet': diet})
+            cursor.execute(
+                'SELECT supplements.name FROM logged_supplements JOIN supplements ON logged_supplements.supplement_id = supplements.id WHERE logged_supplements.log_entry_id = ? ORDER BY supplements.name', (entry_id,)
+            )
+            supplement_rows = cursor.fetchall()
+            supplements = []
+            for supplement_name, in supplement_rows:
+                supplements.append(supplement_name.replace('_', ' ').capitalize())
+            
+
+            
+            entries.append({'id' : entry_id, 'time' : entry_date, 'symptoms' : symptoms, 'diet': diet, 'supplements': supplements})
 
         conn.close()
 
