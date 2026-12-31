@@ -215,6 +215,7 @@ def history():
     if user_id is None:
         return redirect(url_for('login'))
 
+    severity_labels = {1: 'Mild', 2: 'Moderate', 3: 'Severe'}
     entries = []
     if request.method == 'POST':
         days = int(request.form.get('days-from-current'))
@@ -228,10 +229,18 @@ def history():
 
         rows = cursor.fetchall()
 
-        conn.close()
 
         for entry_id, entry_date in rows:
-            entries.append({'id' : entry_id, 'time' : entry_date})
+            cursor.execute(
+                'SELECT symptoms.name, logged_symptoms.severity FROM logged_symptoms JOIN symptoms ON logged_symptoms.symptom_id = symptoms.id WHERE logged_symptoms.log_entry_id = ? ORDER BY symptoms.name', (entry_id,)
+            )
+            symptom_rows = cursor.fetchall()
+            symptoms = []
+            for symptom_name, severity in symptom_rows:
+                symptoms.append({'name': symptom_name.replace('_', ' ').capitalize(), 'severity': severity_labels[severity]})
+            entries.append({'id' : entry_id, 'time' : entry_date, 'symptoms' : symptoms})
+
+        conn.close()
 
     return render_template('history.html', entries=entries)
 
