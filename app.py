@@ -224,7 +224,7 @@ def history():
         conn = sqlite3.connect('hashitracker.db')
         cursor = conn.cursor()
         cursor.execute(
-            'SELECT id, date FROM log_entries WHERE user_id = ? AND date >= ? ORDER BY date DESC', (user_id, start_date)
+            'SELECT id, date FROM log_entries WHERE user_id = ? AND date >= ? ORDER BY date DESC, id DESC', (user_id, start_date)
         )
 
         rows = cursor.fetchall()
@@ -255,9 +255,15 @@ def history():
             for supplement_name, in supplement_rows:
                 supplements.append(supplement_name.replace('_', ' ').capitalize())
             
+            cursor.execute(
+                'SELECT name FROM logged_new_medications WHERE logged_new_medications.log_entry_id = ? ORDER BY name', (entry_id,)
+            )
+            new_med_rows = cursor.fetchall()
+            new_meds = []
+            for med_name, in new_med_rows:
+                new_meds.append(med_name)
 
-            
-            entries.append({'id' : entry_id, 'time' : entry_date, 'symptoms' : symptoms, 'diet': diet, 'supplements': supplements})
+            entries.append({'id' : entry_id, 'time' : entry_date, 'symptoms' : symptoms, 'diet': diet, 'supplements': supplements, 'new_medications': new_meds})
 
         conn.close()
 

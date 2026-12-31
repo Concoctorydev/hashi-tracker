@@ -63,6 +63,9 @@
                             {% for supplement in entry.supplements %}
                             <p>{{ supplement }}</p>
                             {% endfor %}
+                            {% for med in entry.new_medications %}
+                            <p>{{ med }}</p>
+                            {% endfor %}
                         </div>
                     </details>
                     {% endfor %}
