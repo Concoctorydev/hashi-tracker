@@ -4,7 +4,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import re
 from dotenv import load_dotenv
 import os
-from datetime import date
+from datetime import date, timedelta
 
 app = Flask(__name__)
 load_dotenv()
@@ -208,9 +208,32 @@ def home():
 def trends():
     return render_template('trends.html')
 
-@app.route('/history')
+@app.route('/history', methods=['GET', 'POST'])
 def history():
-    return render_template('history.html')
+    user_id = session.get('user_id')
+
+    if user_id is None:
+        return redirect(url_for('login'))
+
+    entries = []
+    if request.method == 'POST':
+        days = int(request.form.get('days-from-current'))
+        start_date = (date.today() - timedelta(days=days)).isoformat()
+
+        conn = sqlite3.connect('hashitracker.db')
+        cursor = conn.cursor()
+        cursor.execute(
+            'SELECT id, date FROM log_entries WHERE user_id = ? AND date >= ? ORDER BY date DESC', (user_id, start_date)
+        )
+
+        rows = cursor.fetchall()
+
+        conn.close()
+
+        for entry_id, entry_date in rows:
+            entries.append({'id' : entry_id, 'time' : entry_date})
+
+    return render_template('history.html', entries=entries)
 
 @app.route('/profile')
 def profile():
