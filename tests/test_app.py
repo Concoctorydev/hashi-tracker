@@ -172,3 +172,24 @@ def test_home_post_logs_supplements(client):
     assert rows == [('selenium',), ('vitamin_d',)]
 
     conn.close()
+
+def test_history_shows_logged_symptom(client):
+    
+    conn = sqlite3.connect('hashitracker.db')
+    cursor = conn.cursor()
+    cursor.execute(
+        'INSERT INTO users (email, username, password_hash) VALUES (?, ?, ?)', ('test@example.com', 'testuser', 'testhash')
+    )
+
+    conn.commit()
+    conn.close()
+
+    with client.session_transaction() as sess:
+        sess['user_id'] = 1
+
+    client.post('/home', data={'fatigue_check': 'on', 'fatigue': '2'})
+
+    response = client.post('/history', data={'history-type': 'days-from-current', 'days-from-current': '7'})
+
+    assert response.status_code == 200
+    assert 'Fatigue: Moderate' in response.text
