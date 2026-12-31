@@ -238,7 +238,16 @@ def history():
             symptoms = []
             for symptom_name, severity in symptom_rows:
                 symptoms.append({'name': symptom_name.replace('_', ' ').capitalize(), 'severity': severity_labels[severity]})
-            entries.append({'id' : entry_id, 'time' : entry_date, 'symptoms' : symptoms})
+
+            cursor.execute(
+                'SELECT diet_triggers.name FROM logged_diet_triggers JOIN diet_triggers ON logged_diet_triggers.trigger_id = diet_triggers.id WHERE logged_diet_triggers.log_entry_id = ? ORDER BY diet_triggers.name', (entry_id,)
+            )
+            trigger_rows = cursor.fetchall()
+            diet = []
+            for (trigger_name,) in trigger_rows:
+                diet.append(trigger_name.replace('_', ' ').capitalize())
+
+            entries.append({'id' : entry_id, 'time' : entry_date, 'symptoms' : symptoms, 'diet': diet})
 
         conn.close()
 
