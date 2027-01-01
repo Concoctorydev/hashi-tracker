@@ -206,7 +206,23 @@ def home():
 
 @app.route('/trends')
 def trends():
-    return render_template('trends.html')
+    user_id = session.get('user_id')
+
+    if user_id is None:
+        return redirect(url_for('login'))
+
+    conn = sqlite3.connect('hashitracker.db')
+    cursor = conn.cursor()
+    cursor.execute(
+        'SELECT COUNT(DISTINCT date) FROM log_entries WHERE user_id = ?', (user_id,)
+    )
+    days_logged = cursor.fetchone()[0]
+    conn.close()
+
+    days_remaining = 5 - days_logged
+    trends_unlocked = days_logged >= 5
+
+    return render_template('trends.html', days_logged=days_logged, days_remaining=days_remaining, trends_unlocked=trends_unlocked)
 
 @app.route('/history', methods=['GET', 'POST'])
 def history():
