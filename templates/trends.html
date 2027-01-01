@@ -14,7 +14,7 @@
             </header>
             <main>
                 {% if not trends_unlocked %}
-                <p>Trends available after 10 days of
+                <p>Trends available after 5 days of
                 entry logging. {{ days_logged }} days done, {{ days_remaining }} to
                 go.</p>
                 <button type="button" class="btn" disabled>
@@ -29,7 +29,7 @@
                     <p class="form-intro">See what correlates with something you've logged.</p>
 
                     <label for="single-item">Choose an item</label>
-                    <select id="single-item" name="single-item">
+                    <select id="single-item" name="single_item">
                         <option value="" selected disabled>-- Select an item --</option>
                         <optgroup label="Symptoms">
                             {% for symptom in symptom_options %}
@@ -74,7 +74,7 @@
 
                 <form action="{{ url_for('trends') }}" method="POST">
                     <label for="compare-item-1">First item</label>
-                    <select id="compare-item-1" name="compare-item-1">
+                    <select id="compare-item-1" name="compare_item_1">
                         <option value="" selected disabled>-- Select an item --</option>
                         <optgroup label="Symptoms">
                             {% for symptom in symptom_options %}
@@ -103,7 +103,7 @@
                     </div>
 
                     <label for="compare-item-2">Second item</label>
-                    <select id="compare-item-2" name="compare-item-2">
+                    <select id="compare-item-2" name="compare_item_2">
                         <option value="" selected disabled>-- Select an item --</option>
                         <optgroup label="Symptoms">
                             {% for symptom in symptom_options %}
